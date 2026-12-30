@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Contact | Divyashree's Portfolio</title><link rel="stylesheet" href="css/style.css"><script src="https://code.jquery.com/jquery-3.7.1.min.js"></script><script src="js/script.js" defer></script></head>
+<body>
+<header class="site-header">
+  <nav class="navbar container" aria-label="Main navigation">
+    <a class="brand" href="index.html">Divyashree<span>.</span></a>
+    <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="resume.html">Resume</a></li>
+      <li><a href="biodata.html">Bio-data</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+    <button class="theme-toggle" type="button" aria-label="Switch colour theme">🌙 Dark</button>
+  </nav>
+</header>
+<main class="container page-main fade-in">
+  <p class="eyebrow">GET IN TOUCH</p><h1>Contact Information</h1>
+  <div class="contact-layout">
+    <section class="content-card"><h2>Contact Details</h2>
+      <p><strong>Email:</strong> <a href="mailto:divyashreenddivya@gmail.com">divyashreenddivya@gmail.com</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/" target="_blank" rel="noopener">Divyashree N D</a> <span class="small-note">(placeholder profile link)</span></p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/" target="_blank" rel="noopener">Divyashree N D</a> <span class="small-note">(placeholder profile link)</span></p>
+    </section>
+    <section class="content-card"><h2>Contact Form</h2>
+      <form id="contactForm" novalidate>
+        <div class="form-group"><label for="fullName">Full Name</label><input type="text" id="fullName" name="fullName" placeholder="Enter your name"><small class="error-message" id="nameError"></small></div>
+        <div class="form-group"><label for="email">Email Address</label><input type="text" id="email" name="email" placeholder="Enter your email"><small class="error-message" id="emailError"></small></div>
+        <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject" name="subject" placeholder="Enter a subject"><small class="error-message" id="subjectError"></small></div>
+        <div class="form-group"><label for="message">Message</label><textarea id="message" name="message" rows="5" placeholder="Write your message"></textarea><small class="error-message" id="messageError"></small></div>
+        <button class="button" type="submit">Validate Form</button><p id="formResult" class="form-result" aria-live="polite"></p>
+      </form>
+      <p class="notice">Note: This contact form only validates the entered information. It does not send or store messages.</p>
+    </section>
+  </div>
+</main>
+<footer class="site-footer"><div class="container"><p>© 2026 Divyashree Nagappa Duragappanavar</p></div></footer>
+</body></html>

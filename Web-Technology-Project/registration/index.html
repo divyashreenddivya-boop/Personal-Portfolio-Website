@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eaf2f8;
+            padding: 20px;
+        }
+
+        .container {
+            width: 400px;
+            max-width: 100%;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            color: blue;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: darkblue;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+        }
+
+        .details {
+            background: #f0f8ff;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Registration Form View -->
+    <div id="formSection">
+        <h2>Student Registration</h2>
+
+        <form id="regForm">
+            <label>Full Name:</label>
+            <input type="text" name="name" required>
+
+            <label>Email:</label>
+            <input type="email" name="email" required>
+
+            <label>Phone Number:</label>
+            <input type="tel" name="phone" pattern="[0-9]{10}" title="Enter a 10-digit phone number" required>
+
+            <label>Gender:</label>
+            <select name="gender" required>
+                <option value="">Select Gender</option>
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <label>Date of Birth:</label>
+            <input type="date" name="dob" required>
+
+            <label>Select Course:</label>
+            <select name="course" required>
+                <option value="">Select Course</option>
+                <option value="Computer Science">Computer Science</option>
+                <option value="Information Science">Information Science</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Mechanical">Mechanical</option>
+            </select>
+
+            <label>Address:</label>
+            <textarea name="address" required></textarea>
+
+            <button type="submit">Submit Registration</button>
+        </form>
+    </div>
+
+    <!-- Submitted Details View (replaces PHP POST output) -->
+    <div id="resultSection" class="hidden">
+        <h2>Registration Successful!</h2>
+
+        <div class="details">
+            <p><b>Name:</b> <span id="resName"></span></p>
+            <p><b>Email:</b> <span id="resEmail"></span></p>
+            <p><b>Phone:</b> <span id="resPhone"></span></p>
+            <p><b>Gender:</b> <span id="resGender"></span></p>
+            <p><b>Date of Birth:</b> <span id="resDob"></span></p>
+            <p><b>Course:</b> <span id="resCourse"></span></p>
+            <p><b>Address:</b> <span id="resAddress"></span></p>
+        </div>
+
+        <p class="success">Your details have been submitted successfully!</p>
+        <button type="button" id="backBtn">Register Another Student</button>
+    </div>
+
+</div>
+
+<script>
+$(document).ready(function() {
+    $("#regForm").submit(function(e) {
+        e.preventDefault();
+        alert("Registration form submitted!");
+
+        // .text() safely escapes input just like htmlspecialchars() in PHP
+        $("#resName").text($("[name='name']").val());
+        $("#resEmail").text($("[name='email']").val());
+        $("#resPhone").text($("[name='phone']").val());
+        $("#resGender").text($("[name='gender']").val());
+        $("#resDob").text($("[name='dob']").val());
+        $("#resCourse").text($("[name='course']").val());
+        $("#resAddress").text($("[name='address']").val());
+
+        $("#formSection").hide();
+        $("#resultSection").show();
+    });
+
+    $("#backBtn").click(function() {
+        $("#regForm")[0].reset();
+        $("#resultSection").hide();
+        $("#formSection").show();
+    });
+});
+</script>
+
+</body>
+</html>
